@@ -1,6 +1,6 @@
 {
   "name": "claude-code-hub-docs",
-  "description": "Build a full-stack web application with Next.js.",
+  "description": "Static documentation for Claude Code Hub.",
   "version": "0.1.0",
   "private": true,
   "cloudflare": {
@@ -16,16 +16,15 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
-    "start": "next start",
+    "start": "wrangler dev",
     "lint": "biome lint .",
     "format": "biome format --write .",
     "format:check": "biome format .",
     "biome:check": "biome check .",
     "biome:fix": "biome check --write .",
     "check": "npm run build && tsc",
-    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "cf-typegen": "wrangler types --env-interface CloudflareEnv env.d.ts",
+    "preview": "bun run build && wrangler dev",
+    "deploy": "wrangler deploy",
     "update:prices": "bun run scripts/convert-litellm-to-toml.ts"
   },
   "dependencies": {
@@ -34,7 +33,6 @@
     "@lobehub/icons": "^4.0.2",
     "@markdoc/markdoc": "^0.5.4",
     "@markdoc/next.js": "^0.5.0",
-    "@opennextjs/cloudflare": "^1.14.0",
     "@sindresorhus/slugify": "^3.0.0",
     "@tanstack/react-virtual": "^3.13.14",
     "clsx": "^2.1.1",
