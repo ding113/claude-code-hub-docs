@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next'
 import { SITE_CONFIG } from '@/lib/constants'
 import { navigation } from '@/lib/navigation'
 
+export const dynamic = 'force-static'
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date()
 
